@@ -15,79 +15,105 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:18px;line-height:1.6}
-h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;line-height:1.2;margin:0}
-h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
-h3{font-size:24px;margin-bottom:10px}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);font-size:18px;line-height:1.6;overflow-wrap:break-word}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;line-height:1.25;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px;max-width:30ch}
+h3{font-size:clamp(20px,2.2vw,23px);margin:0 0 12px;max-width:42ch}
+h1,h2,h3{text-wrap:balance}
 p{margin:0 0 14px}
 a{color:var(--plum)}
+img{max-width:100%}
+
+/* one section container */
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 section{padding:72px 0;border-top:1px solid var(--line)}
 section.alt{background:var(--paper)}
+.text{max-width:66ch}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.lede{font-size:20px;color:var(--soft);max-width:780px}
+.lede{font-size:20px;color:var(--soft);max-width:62ch}
 .muted{color:var(--soft)}
 .small{font-size:15px}
+.note{font-size:15px;color:var(--soft);margin:10px 0 0;max-width:72ch}
+.block{margin-top:44px}
+.block-sm{margin-top:24px}
+.pad{padding:20px}
 
 /* hero */
 header.hero{background:var(--ink);color:var(--cream);padding:56px 0 64px}
 .hero .eyebrow{color:var(--peach)}
-.hero h1{font-size:clamp(34px,5vw,56px);max-width:920px;color:var(--cream)}
-.hero .lede{color:var(--onDark);margin-top:18px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:var(--onDark)}
-.meta b{color:var(--cream)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:960px;hyphens:none;color:var(--cream)}
+.role{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:20px;font-size:16px;color:var(--onDark)}
+.role .pill{background:#2c1c44;border:1px solid #4a3a60;border-radius:999px;padding:4px 14px;color:var(--cream);font-weight:600}
+.role .when{padding:4px 0}
+.tldr{margin-top:30px;border:1px solid #4a3a60;border-radius:12px;padding:20px 22px;max-width:820px}
+.tldr .eyebrow{margin-bottom:10px}
+.tldr dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:10px 18px;font-size:17px;line-height:1.5}
+.tldr dt{font-weight:700;color:var(--peach)}
+.tldr dd{margin:0;color:var(--onDark)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
 .stat{border-top:3px solid var(--peach);padding-top:14px}
-.stat .big{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(30px,3.6vw,44px);font-weight:700;color:var(--peach);line-height:1.1}
+.stat .big{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(28px,3.4vw,42px);font-weight:700;color:var(--peach);line-height:1.1}
 .stat .lbl{font-size:15px;color:var(--onDark);margin-top:6px;line-height:1.45}
 .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.toc a{color:var(--cream);text-decoration:none;border:1px solid #4a3a60;border-radius:999px;padding:6px 14px;font-size:14px}
-.toc a:hover{background:#2c1c44}
+.toc a{color:var(--cream);text-decoration:none;border:1px solid #4a3a60;border-radius:999px;padding:10px 16px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{background:#2c1c44}
 
 /* layout */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
-section.alt .card{background:var(--cream)}
-.card p{font-size:16px;color:var(--soft);margin:0}
-.tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-ul.clean{margin:0;padding-left:20px}
-ul.clean li{margin-bottom:8px}
-
-/* achievements */
-.ach{padding:44px 0;border-top:1px solid var(--line)}
-.ach:first-of-type{border-top:none;padding-top:8px}
-.ach .num{font-family:'Libre Baskerville',Georgia,serif;font-size:40px;color:var(--accent);line-height:1}
-.ach .claim{font-size:19px;max-width:900px}
-.ach .claim b{color:var(--ink)}
-.proof{margin-top:22px}
-.proof-label{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.grid2>*,.two>*{min-width:0}
+ul.clean{margin:0;padding-left:20px;max-width:66ch}
+ul.clean li{margin-bottom:8px}
+ul.clean.block-sm{margin-top:24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:0;list-style:none}
+.tags li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.proof-label{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 
 /* visuals */
 figure{margin:0}
 figure svg{width:100%;height:auto;display:block}
-figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px;max-width:72ch}
 .shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
 .frame{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
-section.alt .frame{background:#fff}
 .frame-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f1ebe3;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#d9cfc3;display:block}
 .term{background:#15101f;color:#e7e1ef;font-family:'JetBrains Mono',Menlo,monospace;font-size:13.5px;line-height:1.65;padding:18px 20px;overflow-x:auto;white-space:pre;margin:0}
 .term .ok{color:#7fd19b}.term .dim{color:#8f86a0}.term .hl{color:#f0a58a}
-.todo{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--soft);font-size:15px;background:#fff}
+.log{max-width:760px}
+
+/* inline diagram + phone fallback */
+.diagram{padding:18px}
+.flow-m{display:none;list-style:none;margin:0;padding:0;counter-reset:f}
+.flow-m li{background:#fff;border:2px solid var(--plum);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.4;position:relative;margin-bottom:26px}
+.flow-m li:last-child{margin-bottom:0}
+.flow-m li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-25px;transform:translateX(-50%);color:var(--accent);font-weight:700;font-size:16px}
+.flow-m li.dark{background:var(--plum);color:var(--cream)}
+.flow-m li.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow-m b{display:block}
+
+/* cropped process-map previews (shown at readable scale; full map one click away) */
+.mapfig{max-width:100%}
+.crop{display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+.crop img{display:block;width:100%;height:auto}
+.crop.vis{aspect-ratio:1554/630;max-width:820px}.crop.vis img{margin-top:-43.6%}
+.crop.net{aspect-ratio:1568/765}.crop.net img{margin-top:-25.2%}
+.crop.ord{aspect-ratio:1792/615}.crop.ord img{margin-top:-64.2%}
+.open{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;font-size:15px}
 
 /* bars */
 .bars{display:flex;flex-direction:column;gap:12px}
-.bar-row{display:grid;grid-template-columns:58px 1fr 130px;align-items:center;gap:12px;font-size:15px}
-.track{height:30px;background:#efe7dc;border-radius:6px;overflow:hidden}
-.fill{height:30px;background:var(--plum);border-radius:6px}
+.bar-row{display:grid;grid-template-columns:48px 1fr 120px;align-items:center;gap:12px;font-size:15px}
+.track{height:28px;background:#efe7dc;border-radius:6px;overflow:hidden}
+.fill{height:28px;background:var(--plum);border-radius:6px}
 .fill.g{background:var(--accent)}
+.w38{width:38%}.w61{width:61%}.w100{width:100%}
 .bar-row .v{font-weight:700;text-align:right}
+.bars + .proof-label{margin-top:22px}
 
-/* PR card */
+/* PR card + task lists */
 .pr{padding:18px 20px}
-.pr h4{font-size:18px;margin:0 0 4px;font-family:'Open Sans',Arial,sans-serif}
+.pr h4{font-size:18px;margin:0 0 4px;font-family:'Open Sans',Arial,sans-serif;line-height:1.4}
+.pr .meta-line{margin:0 0 6px}
 .pr .merged{display:inline-block;background:#8250df;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:8px}
 .checks{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:8px}
 .checks li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
@@ -98,13 +124,21 @@ section.alt .frame{background:#fff}
 .tasks{list-style:none;margin:12px 0 0;padding:0}
 .tasks li{display:flex;gap:10px;font-size:15px;margin-bottom:8px;line-height:1.45}
 
+/* details */
+details{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+details > summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:700;font-size:15px;color:var(--plum)}
+details[open] > summary{border-bottom:1px solid var(--line)}
+details .inner{padding:16px}
+details .term{border-radius:0}
+
 /* tables */
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
 th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);background:#faf6f1}
 td code{font-family:'JetBrains Mono',Menlo,monospace;font-size:14px;background:#f3ece4;padding:1px 6px;border-radius:4px}
 .strike{text-decoration:line-through;color:var(--soft)}
-.yes{color:var(--green);font-weight:700}.no{color:var(--accent);font-weight:700}
 
 /* timeline */
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -113,21 +147,60 @@ td code{font-family:'JetBrains Mono',Menlo,monospace;font-size:14px;background:#
 .step .when{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:16px}
 .step .what{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.45}
 
-/* gallery */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
-.gallery img{width:100%;height:240px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+/* decisions + incidents: one format */
+.dec{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.dec > li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--plum);border-radius:10px;padding:20px 22px}
+.dec h3{font-size:19px;margin-bottom:12px}
+.dec .n{color:var(--accent);margin-right:6px}
+.dec dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;font-size:16px;line-height:1.5;max-width:90ch}
+.dec dt{font-weight:700;color:var(--soft);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px}
+.dec dd{margin:0}
+.dec.inc > li{border-left-color:var(--accent)}
 
-.maps{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}.maps .wide{grid-column:1 / -1}.map figcaption{font-size:15px;margin-top:10px}.map img{transition:box-shadow .2s}.map a:hover img{box-shadow:0 6px 24px rgba(26,10,46,.15)}
-@media (max-width:880px){.maps{grid-template-columns:1fr}}
-footer{background:var(--ink);color:var(--onDark);padding:40px 0;font-size:15px}
+.lessons{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:26px;max-width:66ch}
+.lessons h3{font-size:21px;margin:0 0 8px}
+.quote{margin:20px 0 26px;padding:18px 24px;border-left:4px solid var(--accent);background:#fff;border-radius:0 10px 10px 0;max-width:66ch}
+.quote p{font-family:'Libre Baskerville',Georgia,serif;font-size:22px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.quote cite{font-style:normal;font-size:15px;color:var(--soft)}
+.hero-quote{background:transparent;border-left-color:var(--peach);margin:22px 0 0}
+.hero-quote p{color:var(--cream);font-size:20px}
+.hero-quote cite{color:var(--onDark)}
+.stack>*+*{margin-top:18px}
+.todo{border:2px dashed var(--accent);border-radius:10px;padding:26px;text-align:center;color:var(--accent);font-weight:700;font-size:17px;background:#fff;max-width:760px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.gallery img{width:100%;height:240px;object-fit:contain;object-position:center;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+
+footer{background:var(--ink);color:var(--onDark);padding:44px 0;font-size:16px}
 footer a{color:var(--peach)}
+footer .cta{font-family:'Libre Baskerville',Georgia,serif;font-size:22px;color:var(--cream);margin-bottom:10px}
+footer .name{color:var(--cream)}
+footer .byline{margin:0}
+footer .fine{font-size:14px;margin:10px 0 0}
 
 @media (max-width:880px){
-  .stats,.cards,.gallery,.timeline{grid-template-columns:1fr 1fr}
+  .stats,.gallery,.timeline{grid-template-columns:1fr 1fr}
   .two,.grid2{grid-template-columns:1fr;gap:20px}
 }
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:52px 0}
+  body{font-size:17px}
+  .lede{font-size:18px}
+  .diagram svg{display:none}
+  .flow-m{display:block}
+  .crop{display:none}
+  .open{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px;margin-top:0}
+  .tldr dl,.dec dl{grid-template-columns:1fr;gap:2px}
+  .tldr dd,.dec dd{margin-bottom:8px}
+  th,td{padding:8px 10px}
+  th{letter-spacing:1px}
+  .bar-row{grid-template-columns:40px 1fr 104px;gap:8px;font-size:14px}
+}
 @media (max-width:520px){
-  .stats,.cards,.gallery,.timeline{grid-template-columns:1fr}
+  .gallery,.timeline{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -137,11 +210,22 @@ footer a{color:var(--peach)}
   <div class="wrap">
     <p class="eyebrow">Case study · Business analysis &amp; digital transformation</p>
     <h1>Moving a 30-year-old bookshop's online store to Shopify</h1>
-    <p class="lede">I led Bruce McKenzie Booksellers in Palmerston North, New Zealand, from WooCommerce to Shopify. I did it part-time, alongside my role at LinkedIn, working remotely from another country for an owner with no technical background.</p>
-    <div class="meta">
-      <span><b>Role</b> · Senior Business Analyst &amp; Digital Transformation Lead (Shopify migration)</span>
-      <span><b>When</b> · Oct 2025 – present · new store goes live January 2027</span>
+    <div class="role">
+      <span class="pill">Senior Business Analyst &amp; Digital Transformation Lead</span>
+      <span class="when">Oct 2025 – present · new store goes live January 2027</span>
     </div>
+    <div class="tldr">
+      <p class="eyebrow">In 30 seconds</p>
+      <dl>
+        <dt>Problem</dt><dd>Bruce McKenzie Booksellers (Palmerston North, NZ) needed to leave WooCommerce, but its stock system had no Shopify connector and trading couldn't stop.</dd>
+        <dt>What I did</dt><dd>Led the move end to end: requirements, process mapping, a new integration, testing and a go-live plan, using AI-assisted development (Claude Code) with a human in the loop.</dd>
+        <dt>Result so far</dt><dd>Online sales up 63% on the current site. The new stock connection's first live run: zero errors. The new store goes live in January.</dd>
+      </dl>
+    </div>
+    <blockquote class="quote hero-quote">
+      <p>"It's so easy. You have no idea how hard the WooCommerce part is."</p>
+      <cite>The shop's owner, Bruce McKenzie Booksellers</cite>
+    </blockquote>
     <div class="stats">
       <div class="stat"><div class="big">+63%</div><div class="lbl">online sales, year on year (2026 vs 2025)</div></div>
       <div class="stat"><div class="big">36% → 59%</div><div class="lbl">share of online sales coming from Google</div></div>
@@ -149,67 +233,56 @@ footer a{color:var(--peach)}
       <div class="stat"><div class="big">163</div><div class="lbl">automated tests run on every change, with no QA team</div></div>
     </div>
     <nav class="toc" aria-label="Sections">
-      <a href="#role">My role</a><a href="#current">Current website</a><a href="#new">New website</a><a href="#maps">Process maps</a><a href="#handover">Owner handover</a><a href="#store">The new store</a>
+      <a href="#context">Context</a><a href="#results">Results</a><a href="#requirements">Requirements</a><a href="#integration">Integration</a><a href="#quality">Quality</a><a href="#golive">Go-live</a><a href="#decisions">Decisions</a><a href="#handover">Handover</a><a href="#lessons">Lessons</a>
     </nav>
   </div>
 </header>
 
-<section>
+<section id="context">
   <div class="wrap two">
     <div>
-      <p class="eyebrow">The challenge</p>
+      <p class="eyebrow">Context &amp; constraints</p>
       <h2>A live business, an old stock system and no connector</h2>
-      <p class="lede">The shop's stock, prices and statuses live in <b>Bookscan</b>, an old desktop system on the shop computer, with data files in a 1980s format. The website has to match it, or customers buy books that aren't there.</p>
+      <p class="lede">The shop's stock, prices and statuses live in <b>Bookscan</b>, an old desktop system on the shop computer. The website has to match it, or customers buy books that aren't there.</p>
+      <h3 class="block-sm">My role: one person across four roles</h3>
+      <ul class="tags" aria-label="Roles">
+        <li>Business analyst</li><li>Product owner</li><li>Tester</li><li>Delivery lead</li>
+      </ul>
+      <p class="text">I owned discovery, requirements, solution design, data migration, testing, user acceptance testing (UAT) and go-live, and managed the stakeholders.</p>
     </div>
     <ul class="clean">
-      <li><b>The connector didn't exist.</b> The vendor promised a Shopify connector. When I checked, it had never been built.</li>
-      <li><b>A non-technical owner.</b> She had to make every decision and run the store herself afterwards.</li>
-      <li><b>Remote, from another country.</b> The only way in was a remote-desktop session to the shop computer.</li>
-      <li><b>Trading couldn't stop.</b> The old website had to keep selling, including through Christmas, while the new one was built.</li>
-      <li><b>Three outside parties, and a change of provider:</b> the original stock-system and hosting provider, the new provider that took both over partway through, and the domain manager.</li>
+      <li><b>Live business.</b> The old website kept selling throughout, including the Christmas peak.</li>
+      <li><b>Legacy stock system.</b> Data files in a 1980s format, on one shop computer.</li>
+      <li><b>No connector.</b> The vendor's promised Shopify connector had never been built.</li>
+      <li><b>Non-technical owner.</b> She makes every decision and runs the store herself afterwards.</li>
+      <li><b>Three outside parties,</b> with a change of provider partway through.</li>
+      <li><b>Part-time and remote,</b> from another country, through a remote-desktop session to the shop computer.</li>
     </ul>
   </div>
 </section>
 
-<section class="alt" id="role">
+<section class="alt" id="results">
   <div class="wrap">
-    <p class="eyebrow">My role</p>
-    <h2>Business analyst, product owner and tester in one</h2>
-    <div class="cards">
-      <div class="card"><p class="tag">Delivery</p><p>Full project delivery: discovery, requirements, solution design, data migration, testing, user acceptance testing (UAT) and go-live.</p></div>
-      <div class="card"><p class="tag">Product &amp; quality</p><p>Product owner, business analyst and tester in one, with no separate QA team.</p></div>
-      <div class="card"><p class="tag">Integration</p><p>Connecting the shop's stock system to Shopify: about 40,000 products, updated every hour.</p></div>
-      <div class="card"><p class="tag">Stakeholders</p><p>Managing the owner and three outside parties, including a change of provider partway through.</p></div>
-      <div class="card"><p class="tag">Governance</p><p>Decision log, risk register and go-live plan.</p></div>
-      <div class="card"><p class="tag">Ways of working</p><p>AI-assisted development (Claude Code), with a human in the loop on every release.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="current">
-  <div class="wrap">
-    <p class="eyebrow">Achievements · current website (WordPress)</p>
-    <h2>Keeping the shop growing while the new store was built</h2>
-
-    <div class="ach">
-      <div class="num">01</div>
-      <p class="claim"><b>Grew online sales 63% year on year by making Google the shop's biggest sales channel.</b> I set up the website for Google search from scratch, lifting Google's share of online sales from 36% to 59% and clicks from Google 5×.</p>
-      <div class="proof grid2">
-        <div class="frame" style="padding:20px">
-          <p class="proof-label">Online net sales, 1 Jan – 18 Dec</p>
-          <div class="bars">
-            <div class="bar-row"><span>2025</span><div class="track"><div class="fill" style="width:61%"></div></div><span class="v">$19,924</span></div>
-            <div class="bar-row"><span>2026</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">$32,557</span></div>
-          </div>
-          <p class="proof-label" style="margin-top:22px">Sales from Google search</p>
-          <div class="bars">
-            <div class="bar-row"><span>2025</span><div class="track"><div class="fill g" style="width:38%"></div></div><span class="v">$7,245 · 36%</span></div>
-            <div class="bar-row"><span>2026</span><div class="track"><div class="fill g" style="width:100%"></div></div><span class="v">$18,986 · 59%</span></div>
-          </div>
-          <p class="small muted" style="margin:14px 0 0">Source: WooCommerce revenue and order attribution reports. Orders 412 → 719 (+75%).</p>
+    <p class="eyebrow">Results so far · current website (WordPress)</p>
+    <h2>Online sales grew 63% while the new store was being built</h2>
+    <p class="text">I set up the current website for Google search from scratch. Google became the shop's biggest online sales channel, and clicks from Google grew 5×.</p>
+    <div class="grid2 block-sm">
+      <div class="frame pad">
+        <p class="proof-label">Online net sales, 1 Jan – 18 Dec</p>
+        <div class="bars">
+          <div class="bar-row"><span>2025</span><div class="track"><div class="fill w61"></div></div><span class="v">$19,924</span></div>
+          <div class="bar-row"><span>2026</span><div class="track"><div class="fill w100"></div></div><span class="v">$32,557</span></div>
         </div>
-        <div class="frame" style="padding:20px">
-          <p class="proof-label">Google search, Aug–Nov 2025 vs 2026</p>
+        <p class="proof-label">Sales from Google search</p>
+        <div class="bars">
+          <div class="bar-row"><span>2025</span><div class="track"><div class="fill g w38"></div></div><span class="v">$7,245 · 36%</span></div>
+          <div class="bar-row"><span>2026</span><div class="track"><div class="fill g w100"></div></div><span class="v">$18,986 · 59%</span></div>
+        </div>
+        <p class="note">Orders 412 → 719 (+75%). Source: WooCommerce revenue and order attribution reports.</p>
+      </div>
+      <div class="frame pad">
+        <p class="proof-label">Google search, Aug–Nov 2025 vs 2026</p>
+        <div class="tbl">
           <table>
             <tr><th>Measure</th><th>2025</th><th>2026</th></tr>
             <tr><td>Clicks from Google, per day</td><td>10</td><td><b>54</b> (5.4×)</td></tr>
@@ -217,58 +290,92 @@ footer a{color:var(--peach)}
             <tr><td>"Bookshop Palmerston North": share who click</td><td>~1 in 20</td><td><b>~1 in 4</b></td></tr>
             <tr><td>Book pages found via Google</td><td>470</td><td><b>944</b></td></tr>
           </table>
-          <p class="small muted" style="margin:14px 0 0">The shop already ranked first for local searches. Few people clicked until the listing was set up properly: page titles and descriptions, a sitemap, Search Console and the Google Business Profile. Source: Google Search Console.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="ach">
-      <div class="num">02</div>
-      <p class="claim"><b>Kept the online shop trading during the move</b> by stabilising the old website first rather than rushing the switch: server load cut from 97% to 26%.</p>
-      <div class="proof cards" style="grid-template-columns:repeat(2,1fr)">
-        <div class="card"><p class="tag">Server load</p><p style="font-size:28px;color:var(--ink);font-weight:700">97% → 26%</p><p>CPU, after clearing ~30 GB of old backups and fixing what blocked pages from loading</p></div>
-        <div class="card"><p class="tag">Before Christmas</p><p style="font-size:28px;color:var(--ink);font-weight:700">12s → 0.03s</p><p>Homepage server response once page caching was restored</p></div>
+        <p class="note">The shop already ranked first locally, but few people clicked. Fixing page titles, descriptions, the sitemap and the Google Business Profile changed that. Source: Google Search Console.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="new">
+<section id="requirements">
   <div class="wrap">
-    <p class="eyebrow">Achievements · new website (Shopify)</p>
-    <h2>Building the new store the way an enterprise would</h2>
+    <p class="eyebrow">How I worked · 1 · Requirements</p>
+    <h2>The rules for what to sell came from the data, not just memory</h2>
+    <p class="text">I ran working sessions over video calls, checked what she remembered against the actual data (30 product status codes, 78 departments), then sent yes/no questions she could answer by email.</p>
+    <div class="grid2 block-sm">
+      <div>
+        <p class="proof-label">What was remembered vs what the data said</p>
+        <div class="tbl">
+          <table>
+            <tr><th>Remembered</th><th>In the data</th><th>Records</th></tr>
+            <tr><td><code class="strike">ATT</code> Active</td><td><code>ACT</code></td><td>110,206</td></tr>
+            <tr><td><code class="strike">NYPA</code> Not yet published</td><td><code>NYP</code></td><td>323</td></tr>
+            <tr><td><code class="strike">RMC</code> Under consideration</td><td><code>RUC</code></td><td>38</td></tr>
+            <tr><td><code class="strike">MLIP</code>, <code class="strike">TLE</code></td><td>Don't exist</td><td>0</td></tr>
+          </table>
+        </div>
+        <p class="note">The default rule came from Bookscan's own "not for web" flag. Only the exceptions needed the owner's judgement.</p>
+      </div>
+      <div>
+        <p class="proof-label">The follow-up email: one column to fill in</p>
+        <div class="tbl">
+          <table>
+            <tr><th>Code</th><th>Products</th><th>My guess</th><th>Show online?</th></tr>
+            <tr><td><code>TY</code></td><td>147</td><td>Toy?</td><td>&nbsp;</td></tr>
+            <tr><td><code>CA</code></td><td>143</td><td>Card?</td><td>&nbsp;</td></tr>
+            <tr><td><code>SL</code></td><td>113</td><td>Slipcase?</td><td>&nbsp;</td></tr>
+            <tr><td><code>MG</code></td><td>87</td><td>Magazine?</td><td>&nbsp;</td></tr>
+          </table>
+        </div>
+        <p class="note">Real rows from 28 unknown format codes (~390 products). The owner only had to confirm or correct.</p>
+      </div>
+    </div>
 
-    <div class="ach">
-      <div class="num">03</div>
-      <p class="claim"><b>Rebuilt the link between the shop's stock system and its website</b> when the vendor's promised connector turned out not to exist. I worked out how the old link worked, mapped the shop's data (133,000 records) and built a new hourly connection that sent 37,998 products on its first live run with zero errors.</p>
-      <div class="proof">
-        <figure class="frame" style="padding:18px">
-          <svg viewBox="0 0 1000 200" role="img" aria-label="Bookscan on the shop computer feeds an hourly sync that applies the owner's rules and sends only what changed to Shopify. BookKeeper shows the owner each run.">
-            <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a2f12"/></marker></defs>
-            <g font-family="Open Sans, Arial, sans-serif" text-anchor="middle">
-              <rect x="4" y="20" width="250" height="110" rx="12" fill="#fff" stroke="#3d0a4e" stroke-width="2"/>
-              <text x="129" y="58" font-weight="700" font-size="19" fill="#1a0a2e">Bookscan</text>
-              <text x="129" y="84" font-size="14" fill="#5d5566">stock system on the shop computer</text>
-              <text x="129" y="106" font-size="14" fill="#5d5566">5 data files · 133,000 records</text>
-              <rect x="374" y="20" width="250" height="110" rx="12" fill="#3d0a4e"/>
-              <text x="499" y="58" font-weight="700" font-size="19" fill="#fdf8f3">Hourly sync</text>
-              <text x="499" y="84" font-size="14" fill="#e9dff0">applies the owner's rules</text>
-              <text x="499" y="106" font-size="14" fill="#e9dff0">sends only what changed</text>
-              <rect x="744" y="20" width="250" height="110" rx="12" fill="#fff" stroke="#3d0a4e" stroke-width="2"/>
-              <text x="869" y="58" font-weight="700" font-size="19" fill="#1a0a2e">Shopify store</text>
-              <text x="869" y="84" font-size="14" fill="#5d5566">~40,000 products</text>
-              <text x="869" y="106" font-size="14" fill="#5d5566">stock · prices · statuses</text>
-              <line x1="256" y1="75" x2="370" y2="75" stroke="#8a2f12" stroke-width="3" marker-end="url(#a1)"/>
-              <line x1="626" y1="75" x2="740" y2="75" stroke="#8a2f12" stroke-width="3" marker-end="url(#a1)"/>
-              <line x1="499" y1="132" x2="499" y2="160" stroke="#5d5566" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <text x="499" y="186" font-size="15" fill="#5d5566">BookKeeper: the owner sees each run's result in plain English</text>
-            </g>
-          </svg>
-        </figure>
-        <div style="margin-top:22px;max-width:760px">
-          <div>
-            <p class="proof-label">A real hourly run (10 Dec 2026)</p>
-            <div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>bookscan_sync.log</div>
+    <figure class="mapfig block">
+      <h3>Mapping the sync's logic, question by question, exposed a gap</h3>
+      <a class="crop vis" href="maps/book-visibility.html" target="_blank" rel="noopener" aria-label="Open the full decision-flow map"><img src="assets/maps/book-visibility@2x.png" alt="Decision flow: each question the sync asks about a book. A red 'Gap' box shows that a book already on the website, if skipped, stays live and buyable at its last price." loading="lazy"></a>
+      <figcaption>Books that should have been hidden stayed on sale (red box). Now they're hidden within the hour and listed with the reason.</figcaption>
+      <a class="open" href="maps/book-visibility.html" target="_blank" rel="noopener">Open the full decision-flow map ↗</a>
+    </figure>
+  </div>
+</section>
+
+<section class="alt" id="integration">
+  <div class="wrap">
+    <p class="eyebrow">How I worked · 2 · Integration</p>
+    <h2>I built the stock-system connector that didn't exist</h2>
+    <p class="text">I worked out how the old link worked, mapped the shop's data (133,000 records) and built a new hourly connection. Its first live run sent 37,998 products to Shopify with zero errors.</p>
+    <figure class="frame diagram block-sm">
+      <svg viewBox="0 0 1000 200" role="img" aria-label="Bookscan on the shop computer feeds an hourly sync that applies the owner's rules and sends only what changed to Shopify. BookKeeper shows the owner each run.">
+        <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a2f12"/></marker></defs>
+        <g font-family="Open Sans, Arial, sans-serif" text-anchor="middle">
+          <rect x="4" y="20" width="250" height="110" rx="12" fill="#fff" stroke="#3d0a4e" stroke-width="2"/>
+          <text x="129" y="58" font-weight="700" font-size="19" fill="#1a0a2e">Bookscan</text>
+          <text x="129" y="84" font-size="14" fill="#5d5566">stock system on the shop computer</text>
+          <text x="129" y="106" font-size="14" fill="#5d5566">5 data files · 133,000 records</text>
+          <rect x="374" y="20" width="250" height="110" rx="12" fill="#3d0a4e"/>
+          <text x="499" y="58" font-weight="700" font-size="19" fill="#fdf8f3">Hourly sync</text>
+          <text x="499" y="84" font-size="14" fill="#e9dff0">applies the owner's rules</text>
+          <text x="499" y="106" font-size="14" fill="#e9dff0">sends only what changed</text>
+          <rect x="744" y="20" width="250" height="110" rx="12" fill="#fff" stroke="#3d0a4e" stroke-width="2"/>
+          <text x="869" y="58" font-weight="700" font-size="19" fill="#1a0a2e">Shopify store</text>
+          <text x="869" y="84" font-size="14" fill="#5d5566">~40,000 products</text>
+          <text x="869" y="106" font-size="14" fill="#5d5566">stock · prices · statuses</text>
+          <line x1="256" y1="75" x2="370" y2="75" stroke="#8a2f12" stroke-width="3" marker-end="url(#a1)"/>
+          <line x1="626" y1="75" x2="740" y2="75" stroke="#8a2f12" stroke-width="3" marker-end="url(#a1)"/>
+          <line x1="499" y1="132" x2="499" y2="160" stroke="#5d5566" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="499" y="186" font-size="15" fill="#5d5566">BookKeeper: the owner sees each run's result in plain English</text>
+        </g>
+      </svg>
+      <ol class="flow-m">
+        <li><b>Bookscan</b>stock system on the shop computer · 133,000 records</li>
+        <li class="dark"><b>Hourly sync</b>applies the owner's rules, sends only what changed</li>
+        <li><b>Shopify store</b>~40,000 products: stock, prices, statuses</li>
+      </ol>
+    </figure>
+    <div class="log block-sm">
+      <p class="proof-label">A real hourly run (10 Dec 2026)</p>
+      <div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>bookscan_sync.log</div>
 <pre class="term"><span class="dim">23:41:57</span> Mode: delta sync
 <span class="dim">23:41:57</span> <span class="ok">DBF schema validation passed (6 files)</span>
 <span class="dim">23:42:07</span>   122,011 publisher records loaded
@@ -279,98 +386,81 @@ footer a{color:var(--peach)}
 <span class="dim">23:42:23</span>   104 skipped: not-for-web departments
 <span class="dim">23:42:23</span> Delta: 0 changed, 40,709 unchanged
 <span class="dim">23:42:28</span> <span class="hl">Sync complete — Updated: 0  Warnings: 0  Errors: 0</span></pre></div>
-            <p class="small muted" style="margin-top:8px">The whole run takes 31 seconds. A quiet hour sends nothing to Shopify.</p>
-          </div>
-        </div>
-        </div>
-      </div>
+      <p class="note">The whole run takes 31 seconds. A quiet hour sends nothing to Shopify.</p>
     </div>
+  </div>
+</section>
 
-    <div class="ach">
-      <div class="num">04</div>
-      <p class="claim"><b>Gathered the rules for what the website should sell from a non-technical owner, remotely from another country.</b> I ran working sessions over video calls, checked what she remembered against the actual data (30 product status codes, 78 departments), and followed up with simple yes/no questions she could answer by email.</p>
-      <div class="proof grid2">
-        <div>
-          <p class="proof-label">What was remembered vs what the data said</p>
-          <table>
-            <tr><th>Remembered on the call</th><th>In the data</th><th>Records</th></tr>
-            <tr><td><code class="strike">ATT</code> Active</td><td><code>ACT</code></td><td>110,206</td></tr>
-            <tr><td><code class="strike">NYPA</code> Not yet published</td><td><code>NYP</code></td><td>323</td></tr>
-            <tr><td><code class="strike">RMC</code> Under consideration</td><td><code>RUC</code></td><td>38</td></tr>
-            <tr><td><code class="strike">MLIP</code>, <code class="strike">TLE</code></td><td>Don't exist</td><td>0</td></tr>
-          </table>
-          <p class="small muted" style="margin-top:8px">The default rule came from the system itself: Bookscan's own "not for web" flag on each status. Only the exceptions needed the owner's judgement.</p>
+<section id="quality">
+  <div class="wrap">
+    <p class="eyebrow">How I worked · 3 · Quality</p>
+    <h2>No QA team, so every change passes 163 tests and a human sign-off</h2>
+    <p class="text">I paired AI-assisted development (Claude Code) with a human in the loop. The owner signed off the test plan. Every change runs the automated tests, is tried on a separate test store, and is approved before customers see it.</p>
+    <figure class="frame diagram block-sm">
+      <svg viewBox="0 0 1000 170" role="img" aria-label="Release flow: change built with Claude Code, tried on the test store, automatic checks, a human approves, then released to the live store">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a2f12"/></marker></defs>
+        <g font-family="Open Sans, Arial, sans-serif" text-anchor="middle">
+          <g stroke-width="2">
+            <rect x="4" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
+            <rect x="210" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
+            <rect x="416" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
+            <rect x="622" y="30" width="170" height="86" rx="12" fill="#8a2f12" stroke="#8a2f12"/>
+            <rect x="828" y="30" width="168" height="86" rx="12" fill="#3d0a4e" stroke="#3d0a4e"/>
+          </g>
+          <text x="89" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Build</text>
+          <text x="89" y="90" font-size="13.5" fill="#5d5566">AI-assisted (Claude Code)</text>
+          <text x="295" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Test store</text>
+          <text x="295" y="90" font-size="13.5" fill="#5d5566">a copy of the live store</text>
+          <text x="501" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Automatic checks</text>
+          <text x="501" y="90" font-size="13.5" fill="#5d5566">163 tests · code · secrets</text>
+          <text x="707" y="66" font-weight="700" font-size="17" fill="#fdf8f3">Human approves</text>
+          <text x="707" y="90" font-size="13.5" fill="#fbe3d8">checked by a person</text>
+          <text x="912" y="66" font-weight="700" font-size="17" fill="#fdf8f3">Live store</text>
+          <text x="912" y="90" font-size="13.5" fill="#e9dff0">customers see it</text>
+          <g stroke="#8a2f12" stroke-width="2.5" marker-end="url(#a2)">
+            <line x1="176" y1="73" x2="206" y2="73"/><line x1="382" y1="73" x2="412" y2="73"/>
+            <line x1="588" y1="73" x2="618" y2="73"/><line x1="794" y1="73" x2="824" y2="73"/>
+          </g>
+          <text x="500" y="150" font-size="15" fill="#5d5566">Nothing reaches customers without passing the checks and a person's approval.</text>
+        </g>
+      </svg>
+      <ol class="flow-m">
+        <li><b>Build</b>AI-assisted (Claude Code)</li>
+        <li><b>Test store</b>a copy of the live store</li>
+        <li><b>Automatic checks</b>163 tests · code · secrets</li>
+        <li class="hot"><b>Human approves</b>checked by a person</li>
+        <li class="dark"><b>Live store</b>customers see it</li>
+      </ol>
+    </figure>
+    <div class="stack block-sm">
+      <div>
+        <p class="proof-label">A real change, reviewed before release</p>
+        <div class="frame pr">
+          <p class="meta-line"><span class="merged">Merged</span><span class="small muted">Pull request #272 · 11 Dec 2026</span></p>
+          <h4>Fix: books on hold no longer trigger false "stock below zero" warnings</h4>
+          <ul class="checks">
+            <li><span class="tick">✓</span>tests: 163 automated tests passed</li>
+            <li><span class="tick">✓</span>lint: code checks passed</li>
+            <li><span class="tick">✓</span>secret-scan: no passwords or keys in the code</li>
+          </ul>
         </div>
-        <div>
-          <p class="proof-label">The follow-up email: one column to fill in</p>
-          <table>
-            <tr><th>Format code</th><th>Products</th><th>My guess</th><th>Show online?</th></tr>
-            <tr><td><code>TY</code></td><td>147</td><td>Toy?</td><td>&nbsp;</td></tr>
-            <tr><td><code>CA</code></td><td>143</td><td>Card?</td><td>&nbsp;</td></tr>
-            <tr><td><code>SL</code></td><td>113</td><td>Slipcase?</td><td>&nbsp;</td></tr>
-            <tr><td><code>MG</code></td><td>87</td><td>Magazine?</td><td>&nbsp;</td></tr>
-          </table>
-          <p class="small muted" style="margin-top:8px">28 unknown codes covering ~390 products, each with my best guess and a Yes/No column, so the owner only had to confirm or correct. Rows from the real email.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="ach">
-      <div class="num">05</div>
-      <p class="claim"><b>Kept quality high with no QA team by pairing AI-assisted development (Claude Code) with a human in the loop:</b> a test plan signed off by the owner, 163 automated tests on every change, and every update tried on a separate test store and approved before customers see it.</p>
-      <div class="proof">
-        <figure class="frame" style="padding:18px">
-          <svg viewBox="0 0 1000 170" role="img" aria-label="Release flow: change built with Claude Code, tried on the staging store, automated checks, a human approves, then released to the live store">
-            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a2f12"/></marker></defs>
-            <g font-family="Open Sans, Arial, sans-serif" text-anchor="middle">
-              <g stroke-width="2">
-                <rect x="4" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
-                <rect x="210" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
-                <rect x="416" y="30" width="170" height="86" rx="12" fill="#fff" stroke="#3d0a4e"/>
-                <rect x="622" y="30" width="170" height="86" rx="12" fill="#8a2f12" stroke="#8a2f12"/>
-                <rect x="828" y="30" width="168" height="86" rx="12" fill="#3d0a4e" stroke="#3d0a4e"/>
-              </g>
-              <text x="89" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Build</text>
-              <text x="89" y="90" font-size="13.5" fill="#5d5566">AI-assisted (Claude Code)</text>
-              <text x="295" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Test store</text>
-              <text x="295" y="90" font-size="13.5" fill="#5d5566">a copy of the live store</text>
-              <text x="501" y="66" font-weight="700" font-size="17" fill="#1a0a2e">Automatic checks</text>
-              <text x="501" y="90" font-size="13.5" fill="#5d5566">163 tests · code · secrets</text>
-              <text x="707" y="66" font-weight="700" font-size="17" fill="#fdf8f3">Human approves</text>
-              <text x="707" y="90" font-size="13.5" fill="#fbe3d8">the human in the loop</text>
-              <text x="912" y="66" font-weight="700" font-size="17" fill="#fdf8f3">Live store</text>
-              <text x="912" y="90" font-size="13.5" fill="#e9dff0">customers see it</text>
-              <g stroke="#8a2f12" stroke-width="2.5" marker-end="url(#a2)">
-                <line x1="176" y1="73" x2="206" y2="73"/><line x1="382" y1="73" x2="412" y2="73"/>
-                <line x1="588" y1="73" x2="618" y2="73"/><line x1="794" y1="73" x2="824" y2="73"/>
-              </g>
-              <text x="500" y="150" font-size="15" fill="#5d5566">Nothing reaches customers without passing the checks and a person's approval.</text>
-            </g>
-          </svg>
-        </figure>
-        <div class="grid2" style="margin-top:22px">
-          <div>
-            <p class="proof-label">A real change, reviewed before release</p>
-            <div class="frame pr">
-              <p style="margin:0 0 6px"><span class="merged">Merged</span><span class="small muted">Pull request #272 · 11 Dec 2026</span></p>
-              <h4>Fix: books on hold no longer trigger false "stock below zero" warnings</h4>
-              <ul class="checks">
-                <li><span class="tick">✓</span>tests: 163 automated tests passed</li>
-                <li><span class="tick">✓</span>lint: code checks passed</li>
-                <li><span class="tick">✓</span>secret-scan: no passwords or keys in the code</li>
-              </ul>
-              <p class="proof-label" style="margin-top:16px">Test plan</p>
-              <ul class="tasks">
-                <li><span class="box on">✓</span>New tests: a hold below zero gives no warning; a real below-zero count still warns</li>
-                <li><span class="box on">✓</span>All tests pass locally, and again in the automatic checks</li>
-                <li><span class="box"></span>Installed on the shop computer and checked in BookKeeper</li>
-              </ul>
-            </div>
-            <p class="small muted" style="margin-top:8px">Recreated from the real pull request. The last box is ticked only after it's proven on the shop computer.</p>
+        <details>
+          <summary>Show the test plan</summary>
+          <div class="inner">
+            <ul class="tasks">
+              <li><span class="box on">✓</span>New tests: a hold below zero gives no warning; a real below-zero count still warns</li>
+              <li><span class="box on">✓</span>All tests pass locally, and again in the automatic checks</li>
+              <li><span class="box"></span>Installed on the shop computer and checked in BookKeeper</li>
+            </ul>
+            <p class="note">Recreated from the real pull request. The last box is ticked only after it's proven on the shop computer.</p>
           </div>
-          <div>
-            <p class="proof-label">The tests running</p>
-            <div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>test_held_stock.py</div>
+        </details>
+      </div>
+      <div>
+        <p class="proof-label">The tests behind it</p>
+                <details>
+          <summary>Show the real test output</summary>
+          <div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>test_held_stock.py</div>
 <pre class="term"><span class="ok">PASS</span>  holds add up per book across types
 <span class="ok">PASS</span>  held last copy is not website stock
 <span class="ok">PASS</span>  unheld copies stay in stock
@@ -382,97 +472,161 @@ footer a{color:var(--peach)}
 <span class="ok">PASS</span>  real below-zero stock still warns
 <span class="dim">…</span>
 <span class="hl">12 tests passed</span>  <span class="dim">· 163 across 15 files</span></pre></div>
-            <p class="small muted" style="margin-top:8px">Real output, with the test names written out in plain English.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ach">
-      <div class="num">06</div>
-      <p class="claim"><b>Planned a low-risk go-live across three outside parties,</b> timed after the Christmas peak, with a step-by-step checklist and a way to switch back, so the shop keeps trading if anything goes wrong.</p>
-      <div class="proof">
-        <div class="timeline">
-          <div class="step"><div class="when">21 Dec – 4 Jan</div><div class="what">Freeze: no changes over the busiest weeks</div></div>
-          <div class="step"><div class="when">5 Jan</div><div class="what">Step 1: the domain moves to new settings, with no visible change</div></div>
-          <div class="step go"><div class="when">Week of 11 Jan</div><div class="what">Step 2: the new store goes live; the old site is kept to switch back to</div></div>
-          <div class="step"><div class="when">February</div><div class="what">Step 3: email moves before the old provider closes</div></div>
-        </div>
-        <div class="grid2" style="margin-top:22px">
-          <div class="frame" style="padding:20px">
-            <p class="proof-label">From the go-live runbook: "Day before, all must be ticked"</p>
-            <ul class="tasks">
-              <li><span class="box"></span>Store acceptance tests passed, signed off by the owner</li>
-              <li><span class="box"></span>Three checkouts re-tested: NZ delivery, NZ pick-up, overseas</li>
-              <li><span class="box"></span>Help, Special Orders and Contact pages live and approved</li>
-              <li><span class="box"></span>Old web addresses redirect to the new ones, so search rankings carry over</li>
-              <li><span class="box"></span>Sync healthy: recent clean run, zero errors</li>
-              <li><span class="box"></span>Test store matches the live store</li>
-              <li><span class="box"></span>Marketplace partner has the date and its install link ready</li>
-              <li><span class="box"></span>Quiet time booked with the owner for a real test order</li>
-            </ul>
-            <p class="small muted" style="margin:8px 0 0">Excerpt from the runbook. Every box is ticked on the day before go-live, or go-live waits.</p>
-          </div>
-          <div class="frame" style="padding:20px">
-            <p class="proof-label">How the risk is kept low</p>
-            <ul class="clean small">
-              <li><b>One big step a week</b>, so any problem has one cause.</li>
-              <li><b>A way back:</b> the old website keeps running for at least two weeks after go-live.</li>
-              <li><b>Partners timed in:</b> the book marketplace (about 1 in 8 online orders) is connected on go-live day.</li>
-              <li><b>Decision log and risk register:</b> every choice and risk has an owner and a date.</li>
-              <li><b>Backups first:</b> a full copy of the old site and its orders is taken on the day, before the switch.</li>
-            </ul>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
-<section id="maps">
+<section class="alt" id="golive">
   <div class="wrap">
-    <p class="eyebrow">Process maps</p>
-    <h2>Mapping the current state before changing it</h2>
-    <p class="lede">Before changing a process I map how it works today, who does each step, and where it breaks. These maps were made during the project and shared with the owner to agree what to change. Click any map to open it full size.</p>
-    <div class="maps">
-      <figure class="map wide"><a href="assets/maps/phase2-order-flow@2x.png" target="_blank" rel="noopener"><img class="shot" src="assets/maps/phase2-order-flow@2x.png" alt="Swimlane process map: today the owner re-types every online order into Bookscan; in Phase 2 a sync job pre-fills the order and the owner only checks and posts it" loading="lazy"></a>
-        <figcaption><b>Current vs future state: online orders into the stock system.</b> Today every online order is re-typed by hand (red), about 5 minutes each. Phase 2 pre-fills it automatically (green), and the owner still checks and posts each one: the human in the loop. The biggest risk is flagged before anything is built.</figcaption></figure>
-      <figure class="map"><a href="assets/maps/network-map@2x.png" target="_blank" rel="noopener"><img class="shot" src="assets/maps/network-map@2x.png" alt="Systems map of the shop's website, email, domain and stock system, today and after the move" loading="lazy"></a>
-        <figcaption><b>Systems map: today and after the move.</b> Mapping how the website, email, domain and stock system connect showed one hosting account was a single point of failure for both the website and email, which shaped the go-live plan.</figcaption></figure>
-      <figure class="map"><a href="assets/maps/book-visibility@2x.png" target="_blank" rel="noopener"><img class="shot" src="assets/maps/book-visibility@2x.png" alt="Decision flow showing how the sync decides whether each book appears on the website, with a gap highlighted" loading="lazy"></a>
-        <figcaption><b>Decision flow: how a book gets onto the website.</b> Tracing the sync's logic question by question exposed a gap: books that should have been hidden stayed on sale. It was then fixed and tested.</figcaption></figure>
+    <p class="eyebrow">How I worked · 4 · Go-live plan</p>
+    <h2>Go-live waits until after Christmas, one big step a week, with a way back</h2>
+    <p class="text">The plan spans three outside parties. Each step has a checklist, and the old website stays ready to switch back to.</p>
+    <div class="timeline block-sm">
+      <div class="step"><div class="when">21 Dec – 4 Jan</div><div class="what">Freeze: no changes over the busiest weeks</div></div>
+      <div class="step"><div class="when">5 Jan</div><div class="what">Step 1: the domain moves to new settings, with no visible change</div></div>
+      <div class="step go"><div class="when">Week of 11 Jan</div><div class="what">Step 2: the new store goes live; the old site is kept to switch back to</div></div>
+      <div class="step"><div class="when">February</div><div class="what">Step 3: email moves before the old provider closes</div></div>
     </div>
+    <ul class="clean block-sm">
+      <li><b>A way back:</b> the old website keeps running for at least two weeks after go-live.</li>
+      <li><b>Partners timed in:</b> the book marketplace (about 1 in 8 online orders) is connected on go-live day.</li>
+      <li><b>Backups first:</b> a full copy of the old site and its orders is taken on the day, before the switch.</li>
+      <li><b>Decision log and risk register:</b> every choice and risk has an owner.</li>
+    </ul>
+    <details>
+      <summary>Show the go-live checklist ("Day before, all must be ticked")</summary>
+      <div class="inner">
+        <ul class="tasks">
+          <li><span class="box"></span>Store acceptance tests passed, signed off by the owner</li>
+          <li><span class="box"></span>Three checkouts re-tested: NZ delivery, NZ pick-up, overseas</li>
+          <li><span class="box"></span>Help, Special Orders and Contact pages live and approved</li>
+          <li><span class="box"></span>Old web addresses redirect to the new ones, so search rankings carry over</li>
+          <li><span class="box"></span>Sync healthy: recent clean run, zero errors</li>
+          <li><span class="box"></span>Test store matches the live store</li>
+          <li><span class="box"></span>Marketplace partner has the date and its install link ready</li>
+          <li><span class="box"></span>Quiet time booked with the owner for a real test order</li>
+        </ul>
+        <p class="note">Excerpt from the runbook. Every box is ticked on the day before go-live, or go-live waits.</p>
+      </div>
+    </details>
+
+    <figure class="mapfig block">
+      <h3>A systems map showed one hosting account could take down the website and email</h3>
+      <a class="crop net" href="maps/network-map.html" target="_blank" rel="noopener" aria-label="Open the full systems map"><img src="assets/maps/network-map@2x.png" alt="Systems map, today: the domain's address book (DNS) and the website sit on one hosting account, marked as a single point of failure for both the website and email" loading="lazy"></a>
+      <figcaption>The red dashed box is the risk. This shaped the go-live order and decision 4 below.</figcaption>
+      <a class="open" href="maps/network-map.html" target="_blank" rel="noopener">Open the full systems map (today and after the move) ↗</a>
+    </figure>
   </div>
 </section>
 
-<section id="handover">
+<section id="decisions">
   <div class="wrap">
-    <p class="eyebrow">Owner handover</p>
-    <h2>A manual written for the owner</h2>
-    <p class="lede">The owner runs the store herself, so I wrote her a plain-English manual: what the sync does, what she needs to do (almost nothing), and what to do if something looks wrong. <a href="https://bookkeeper-bmbooks.netlify.app/" target="_blank" rel="noopener">Open the live manual ↗</a></p>
-    <div class="grid2" style="margin-top:24px">
+    <p class="eyebrow">Key decisions &amp; trade-offs</p>
+    <h2>Five decisions, the options I weighed, and what each one cost</h2>
+    <ol class="dec">
+      <li>
+        <h3><span class="n" aria-hidden="true">1</span>Build the stock-system connector ourselves</h3>
+        <dl>
+          <dt>Options</dt><dd>Wait for the vendor's promised Shopify connector, or build our own.</dd>
+          <dt>Why</dt><dd>The promised connector had never been built. Waiting meant no launch.</dd>
+          <dt>Cost or risk</dt><dd>We own it: every change has to be installed and tested on the shop computer.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="n" aria-hidden="true">2</span>Stabilise the old website before moving</h3>
+        <dl>
+          <dt>Options</dt><dd>Rush the move, or fix the old WordPress site first.</dd>
+          <dt>Why</dt><dd>It kept the shop trading while the new store was built properly.</dd>
+          <dt>Cost or risk</dt><dd>Time spent on a site that is being replaced.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="n" aria-hidden="true">3</span>Move the domain in January, not December</h3>
+        <dl>
+          <dt>Options</dt><dd>Mid-December as first planned, or 5 January.</dd>
+          <dt>Why</dt><dd>December is the busiest month, and we take one big step per week.</dd>
+          <dt>Cost or risk</dt><dd>A later launch. The old site stays as a fallback.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="n" aria-hidden="true">4</span>Put the domain's DNS on Cloudflare</h3>
+        <dl>
+          <dt>Options</dt><dd>Leave it with the hosting provider, move it to the registrar, or move it to Cloudflare.</dd>
+          <dt>Why</dt><dd>Left with hosting, cancelling it could take email down too. Cloudflare lets changes happen without waiting on others.</dd>
+          <dt>Cost or risk</dt><dd>One person holds the account.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="n" aria-hidden="true">5</span>Keep Shop Pay express checkout</h3>
+        <dl>
+          <dt>Options</dt><dd>Keep express checkout, or turn it off.</dd>
+          <dt>Why</dt><dd>Express wallets skip the "pay after we confirm postage" rule for overseas orders, but turning them off costs every NZ customer one-click checkout to fix a rare case. The owner chose to keep it.</dd>
+          <dt>Cost or risk</dt><dd>If it happens, postage is invoiced separately. Logged, to revisit after launch.</dd>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="alt" id="handover">
+  <div class="wrap">
+    <p class="eyebrow">Handover &amp; the new store</p>
+    <h2>The owner runs the store herself, with a plain-English manual</h2>
+    <p class="text">I wrote her a manual: what the sync does, what she must do (almost nothing), and what to do if something looks wrong. <a href="https://bookkeeper-bmbooks.netlify.app/" target="_blank" rel="noopener">Open the live manual ↗</a></p>
+    <div class="grid2 block-sm">
       <figure><img class="shot" src="assets/manual-home@2x.png" alt="The BookKeeper for Shopify manual home page: about 40,000 products, synced every hour, only changes sent" loading="lazy"><figcaption>The manual's home page</figcaption></figure>
       <figure><img class="shot" src="assets/manual-louisa-guide@2x.png" alt="Louisa's Guide: a table of what changes in Bookscan and what then happens on the website" loading="lazy"><figcaption>"Louisa's Guide": each change in the shop system and what happens on the website</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="alt" id="store">
-  <div class="wrap">
-    <p class="eyebrow">The new store</p>
-    <h2>What customers will see</h2>
+    <h3 class="block">What customers will see on the new store</h3>
     <div class="gallery">
       <figure><img src="assets/author-links.gif" alt="Search results where clicking an author's name lists all their books" loading="lazy"><figcaption>Click an author to see all their books</figcaption></figure>
       <figure><img src="assets/nz-art.jpg" alt="The New Zealand Art category page" loading="lazy"><figcaption>New categories filled straight from the shop's data</figcaption></figure>
       <figure><img src="assets/contact.jpg" alt="The Contact page with opening hours, holiday hours and address" loading="lazy"><figcaption>One Contact page: hours, holidays and directions</figcaption></figure>
     </div>
+
+    <figure class="mapfig block">
+      <h3>What's next: online orders arrive in the stock system pre-filled</h3>
+      <a class="crop ord" href="maps/phase2-order-flow.html" target="_blank" rel="noopener" aria-label="Open the full order-flow process map"><img src="assets/maps/phase2-order-flow@2x.png" alt="Phase 2 swimlane map: a new sync job reads paid orders and fills Bookscan's web order tables; the owner still checks and posts each order" loading="lazy"></a>
+      <figcaption>Today every order is re-typed by hand, about 5 minutes each. Phase 2 pre-fills it; the owner still checks and posts it.</figcaption>
+      <a class="open" href="maps/phase2-order-flow.html" target="_blank" rel="noopener">Open the full order-flow map (today vs Phase 2) ↗</a>
+    </figure>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <p class="eyebrow">Reflection</p>
+    <h2>What went wrong, and what I'd do differently</h2>
+    <ol class="lessons">
+      <li>
+        <h3>Find out where changes land before making any</h3>
+        <p class="text">Working in WordPress for the first time, I made early changes without realising they went straight to the live store; a customer report about search showed me. Since then nothing goes live without being tried on a separate copy first, which became the staging-first process this whole project runs on.</p>
+      </li>
+      <li>
+        <h3>Plan for the change, not just the cutover</h3>
+        <p class="text">The new store was technically ready months before the business was ready to switch. I'd planned the technical move but not the change for the person living with it. Next time I'd build change readiness in from the start: involve the owner hands-on earlier, show the new way working in small steps, and agree what "ready to go live" means together.</p>
+      </li>
+    </ol>
+    <ol class="dec inc block-sm">
+      <li>
+        <h3>A push from stale files caused a 404 on the live homepage</h3>
+        <dl>
+          <dt>What happened</dt><dd>On 12 June 2026 a configuration push to the live store used out-of-date local files.</dd>
+          <dt>Response</dt><dd>A rule: always pull the live configuration first, and bring the test store in line with production before any change.</dd>
+        </dl>
+      </li>
+    </ol>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p style="margin:0"><b style="color:#fdf8f3">Lance Alfred</b> · Senior Business Analyst · <a href="https://www.linkedin.com/in/lancealfred/">LinkedIn</a></p>
-    <p style="margin:6px 0 0">Shared with the permission of Bruce McKenzie Booksellers, Palmerston North, New Zealand.</p>
+    <p class="cta">Happy to walk through any of this.</p>
+    <p class="byline"><b class="name">Lance Alfred</b> · Senior Business Analyst · <a href="https://www.linkedin.com/in/lancealfred/">Connect on LinkedIn</a></p>
+    <p class="fine">Shared with the permission of Bruce McKenzie Booksellers, Palmerston North, New Zealand.</p>
   </div>
 </footer>
 
