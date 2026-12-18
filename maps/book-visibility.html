@@ -1,0 +1,64 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Visibility Map · decision flow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fbf8f3;--surface:#fff;--fg:#2a2230;--muted:#6c6272;--line:#d9cfdc;--brand:#3d0a4e;--brand-fg:#fff;--brand-soft:#f1e9f3;--ok:#2e7d4f;--ok-soft:#e3f3e9;--hold:#8a6d1d;--hold-soft:#f7efd9;--gap:#b3261e;--gap-soft:#fbe5e3;--display:"Libre Baskerville",Georgia,serif;--body:"Open Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}header.band{background:var(--brand);color:var(--brand-fg);padding:28px 0 22px}
+header.band h1{font-family:var(--display);font-size:1.7rem;margin:0 0 6px}header.band p{margin:0;opacity:.9;max-width:66ch}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 8px}
+main{padding-block:22px 40px;display:grid;gap:30px}h2{font-family:var(--display);font-size:1.2rem;margin:0 0 4px}.lede{margin:0 0 12px;color:var(--muted);max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;margin-bottom:10px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;border:1.5px solid;display:inline-block}.sw.q{background:var(--surface);border-color:var(--brand)}.sw.ok{background:var(--ok-soft);border-color:var(--ok)}.sw.hold{background:var(--hold-soft);border-color:var(--hold)}.sw.gap{background:var(--gap-soft);border-color:var(--gap)}.sw.keep{background:var(--brand-soft);border-color:var(--brand)}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}.diagram svg{display:block;width:100%;height:auto;font-family:var(--body)}
+figure{margin:0}figcaption{font-size:.88rem;color:var(--muted);margin-top:10px;max-width:72ch}
+.n-q{fill:var(--surface);stroke:var(--brand);stroke-width:1.5}.n-start{fill:var(--brand)}.n-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}.n-hold{fill:var(--hold-soft);stroke:var(--hold);stroke-width:1.5}.n-gap{fill:var(--gap-soft);stroke:var(--gap);stroke-width:2}.n-keep{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
+.t{fill:var(--fg);font-size:13px}.t-b{fill:var(--fg);font-size:13.5px;font-weight:700}.t-start{fill:var(--brand-fg);font-size:14px;font-weight:700}.t-small{fill:var(--muted);font-size:11.5px}.t-gap{fill:var(--gap);font-size:13px;font-weight:700}.t-ok{fill:var(--ok);font-size:13.5px;font-weight:700}.t-hold{fill:var(--hold);font-size:13.5px;font-weight:700}
+.lbl-yes{fill:var(--ok);font-size:12px;font-weight:700}.lbl-no{fill:var(--gap);font-size:12px;font-weight:700}.edge{stroke:var(--muted);stroke-width:1.5;fill:none}.arrowhead{fill:var(--muted)}.badge{fill:var(--gap)}.badge-t{fill:var(--surface);font-size:11px;font-weight:700;letter-spacing:.06em}
+.fixed{background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:12px 16px;font-size:.92rem}.fixed b{color:var(--ok)}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <p class="eyebrow">Decision flow · as of 3 Dec 2026</p>
+  <h1>How a book gets onto the website</h1>
+  <p>Every hour, the sync reads Bookscan and updates the Shopify store. Mapping the sync's logic question by question showed which books go online, which are hidden, and where it fell short.</p>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>Every hour, for each book</h2>
+    <p class="lede">The sync asks these questions in order. The first "No" decides what happens to the book.</p>
+    <div class="legend"><span><i class="sw q"></i>Question</span><span><i class="sw ok"></i>On the website</span><span><i class="sw hold"></i>Hidden (Draft)</span><span><i class="sw keep"></i>Left as it is</span><span><i class="sw gap"></i>Gap found</span></div>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 760 830" role="img" aria-label="Decision flow: web list, allowed status, allowed department, title, price, already in Shopify, previously not ready. A skipped book that was already live stayed live: the gap.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+          <rect class="n-start" x="120" y="14" width="200" height="42" rx="21"/><text class="t-start" x="220" y="40" text-anchor="middle">A book in Bookscan</text>
+          <line class="edge" x1="220" y1="56" x2="220" y2="90" marker-end="url(#ah)"/>
+          <rect class="n-q" x="60" y="92" width="320" height="56" rx="8"/><text class="t-b" x="220" y="116" text-anchor="middle">Is it on the web list,</text><text class="t-b" x="220" y="135" text-anchor="middle">and not marked inactive there?</text>
+          <line class="edge" x1="220" y1="148" x2="220" y2="182" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="170">Yes</text><line class="edge" x1="380" y1="120" x2="458" y2="120" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="112" text-anchor="middle">No</text>
+          <rect class="n-q" x="60" y="184" width="320" height="56" rx="8"/><text class="t-b" x="220" y="208" text-anchor="middle">Is its status allowed on the web?</text><text class="t-small" x="220" y="227" text-anchor="middle">Not OP, AD, RP, OSI, NLA or 14 other not-for-web codes</text>
+          <line class="edge" x1="220" y1="240" x2="220" y2="274" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="262">Yes</text><line class="edge" x1="380" y1="212" x2="458" y2="212" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="204" text-anchor="middle">No</text>
+          <rect class="n-q" x="60" y="276" width="320" height="56" rx="8"/><text class="t-b" x="220" y="300" text-anchor="middle">Is its department allowed?</text><text class="t-small" x="220" y="319" text-anchor="middle">Not Gifts – non web, Audio, Freight, CDs, blank…</text>
+          <line class="edge" x1="220" y1="332" x2="220" y2="366" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="354">Yes</text><line class="edge" x1="380" y1="304" x2="458" y2="304" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="296" text-anchor="middle">No</text>
+          <rect class="n-q" x="60" y="368" width="320" height="56" rx="8"/><text class="t-b" x="220" y="401" text-anchor="middle">Does it have a title?</text>
+          <line class="edge" x1="220" y1="424" x2="220" y2="458" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="446">Yes</text><line class="edge" x1="380" y1="396" x2="458" y2="396" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="388" text-anchor="middle">No</text>
+          <rect class="n-gap" x="460" y="92" width="280" height="332" rx="10"/><rect class="badge" x="684" y="102" width="44" height="20" rx="10"/><text class="badge-t" x="706" y="116" text-anchor="middle">GAP</text>
+          <text class="t-b" x="478" y="122">Skipped by the sync</text><text class="t" x="478" y="158">If it's a new book:</text><text class="t" x="478" y="177">it never appears on the website.</text>
+          <text class="t-gap" x="478" y="214">If it's already on the website:</text><text class="t" x="478" y="233">nothing changes in Shopify. It stays</text><text class="t" x="478" y="252">live and buyable at its last price</text><text class="t" x="478" y="271">and stock, and stops updating.</text>
+          <text class="t" x="478" y="308">Meant to happen: it's set to</text><text class="t" x="478" y="327">Draft and hidden within the hour.</text><text class="t-small" x="478" y="364">Caught by store tests 35–38.</text>
+          <rect class="n-q" x="60" y="460" width="320" height="56" rx="8"/><text class="t-b" x="220" y="493" text-anchor="middle">Is the price above $0?</text>
+          <line class="edge" x1="220" y1="516" x2="220" y2="550" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="538">Yes</text><line class="edge" x1="380" y1="488" x2="458" y2="488" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="480" text-anchor="middle">No</text>
+          <rect class="n-hold" x="460" y="460" width="280" height="56" rx="8"/><text class="t-hold" x="478" y="484">Draft: hidden from customers</text><text class="t-small" x="478" y="503">BookKeeper warns "No price — synced as Draft"</text>
+          <rect class="n-q" x="60" y="552" width="320" height="56" rx="8"/><text class="t-b" x="220" y="585" text-anchor="middle">Is it already in Shopify?</text>
+          <line class="edge" x1="220" y1="608" x2="220" y2="642" marker-end="url(#ah)"/><text class="lbl-yes" x="230" y="630">Yes</text><line class="edge" x1="380" y1="580" x2="458" y2="580" marker-end="url(#ah)"/><text class="lbl-no" x="419" y="572" text-anchor="middle">No</text>
+          <rect class="n-ok" x="460" y="552" width="280" height="56" rx="8"/><text class="t-ok" x="478" y="576">Created as Active</text><text class="t-small" x="478" y="595">On the website within the hour</text>
+          <rect class="n-q" x="60" y="644" width="320" height="56" rx="8"/><text class="t-b" x="220" y="668" text-anchor="middle">Was it $0 or untitled</text><text class="t-b" x="220" y="687" text-anchor="middle">at the last update?</text>
+          <line class="edge" x1="220" y1="700" x2="220" y2="734" marker-end="url(#ah)"/><text class="lbl-no" x="230" y="722">No</text><line class="edge" x1="380" y1="672" x2="458" y2="672" marker-end="url(#ah)"/><text class="lbl-yes" x="419" y="664" text-anchor="middle">Yes</text>
+          <rect class="n-ok" x="460" y="644" width="280" height="56" rx="8"/><text class="t-ok" x="478" y="668">Switched to Active</text><text class="t-small" x="478" y="687">Now on the website</text>
+          <rect class="n-keep" x="60" y="736" width="320" height="80" rx="8"/><text class="t-b" x="220" y="762" text-anchor="middle">Price, stock and details update.</text><text class="t" x="220" y="782" text-anchor="middle">Status is left as it is, so a Draft or</text><text class="t" x="220" y="801" text-anchor="middle">Active that the owner set in Shopify sticks.</text>
+        </svg>
+      </div>
+      <figcaption>A book with no stock still follows the Active path: it stays on sale as "We can order this for you".</figcaption>
+    </figure>
+  </section>
+  <p class="fixed"><b>Gap closed:</b> books that drop out of the sync are now hidden within the hour, labelled with the reason, and listed in Shopify's "Hidden by BookKeeper" view, so the owner can see what was hidden and why.</p>
+</main>
+</body></html>

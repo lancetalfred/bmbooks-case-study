@@ -1,0 +1,97 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMBooks Network Map · systems map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#F4F5F8;--surface:#fff;--fg:#19202E;--muted:#5A6273;--line:#CDD2DE;--accent:#1F6F8B;--accent-soft:#DDEEF3;--risk:#B4442B;--risk-soft:#F8E3DD;--good:#1D7A55;--good-soft:#DCF0E6;--font-display:'Space Grotesk',sans-serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+main{max-width:1080px;margin:0 auto;padding:36px 24px 44px;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:var(--font-display);margin:0;line-height:1.2}h1{font-size:32px}h2{font-size:22px}p{margin:0;max-width:76ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}.lede{font-size:17px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}header{display:flex;flex-direction:column;gap:8px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}.diagram{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto;color:var(--fg)}figcaption{font-size:15px;color:var(--muted);max-width:80ch}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}svg .box.risk{fill:var(--risk-soft);stroke:var(--risk)}svg .box.good{fill:var(--good-soft);stroke:var(--good)}svg .box.main{fill:var(--accent-soft);stroke:var(--accent)}svg .box.ghost{fill:none;stroke:var(--line);stroke-dasharray:5 4}svg .box.quiet{fill:var(--surface);stroke:var(--line);stroke-dasharray:5 4}
+svg .t{fill:var(--fg);font-family:var(--font-body);font-size:15px;font-weight:600;text-anchor:middle}svg .s{fill:var(--muted);font-family:var(--font-body);font-size:12.5px;text-anchor:middle}svg .ghost-t{fill:var(--muted)}
+svg .lbl{fill:var(--muted);font-family:var(--font-body);font-size:12px}svg .lbl.risk{fill:var(--risk);font-weight:500}svg .lbl.mid{text-anchor:middle}
+svg .region{fill:none;stroke-width:1.5;stroke-dasharray:6 5}svg .region.risk{stroke:var(--risk)}svg .region.plain{stroke:var(--line)}
+svg .rlbl{font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}svg .rlbl.risk{fill:var(--risk)}svg .rlbl.plain{fill:var(--muted)}
+svg .wire{fill:none;stroke:var(--muted);stroke-width:1.6}svg .wire.risk{stroke:var(--risk);stroke-dasharray:5 4}svg .wire.good{stroke:var(--good)}svg .head{fill:var(--muted)}svg .head.risk{fill:var(--risk)}svg .head.good{fill:var(--good)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}.chip{display:inline-flex;align-items:center;gap:8px}.sw{width:14px;height:14px;border-radius:3px;border:1.5px solid}.sw.risk{background:var(--risk-soft);border-color:var(--risk)}.sw.good{background:var(--good-soft);border-color:var(--good)}.sw.main{background:var(--accent-soft);border-color:var(--accent)}.sw.ghost{border-style:dashed;border-color:var(--muted)}
+</style></head><body>
+<main>
+  <header>
+    <span class="eyebrow">Systems map · bmbooks.co.nz · as of 24 Nov 2026</span>
+    <h1>How the shop's web setup connects, today and after the move</h1>
+    <p class="lede">The website, email and the shop's stock system are separate pieces, tied together by the domain's address book (DNS). Mapping them showed one hosting account held both the website and the address book: a single point of failure for the website and email.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">Today</span>
+    <h2>One hosting account holds the website and the address book</h2>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 516" role="img" aria-label="Today: the registrar points to a DNS address book on the hosting company's servers, which directs visitors to the WooCommerce site and email to Spark. At the shop, staff re-type web orders into Bookscan; the old stock upload is failing; the new sync feeds the password-protected Shopify store hourly.">
+          <defs><marker id="t-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker><marker id="t-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head risk" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+          <rect class="region risk" x="236" y="124" width="514" height="96" rx="12"/><text class="rlbl risk" x="746" y="116" text-anchor="end">Single point of failure</text>
+          <rect class="region plain" x="236" y="404" width="758" height="98" rx="12"/><text class="rlbl plain" x="246" y="396">The shop</text>
+          <path class="wire" d="M355 84 V136" marker-end="url(#t-arr)"/><text class="lbl" x="365" y="110">official address book</text>
+          <path class="wire" d="M170 172 H244" marker-end="url(#t-arr)"/><text class="lbl mid" x="208" y="163">look up</text>
+          <path class="wire" d="M460 172 H514" marker-end="url(#t-arr)"/><text class="lbl mid" x="489" y="163">site</text>
+          <path class="wire" d="M355 204 V264" marker-end="url(#t-arr)"/><text class="lbl" x="365" y="244">email</text>
+          <path class="wire" d="M740 172 H784" marker-end="url(#t-arr)"/>
+          <path class="wire" d="M560 204 V360 H355 V414" marker-end="url(#t-arr)"/><text class="lbl mid" x="470" y="352">web orders</text>
+          <path class="wire risk" d="M680 420 V210" marker-end="url(#t-arr-r)"/><text class="lbl risk" x="690" y="368">old stock upload</text><text class="lbl risk" x="690" y="384">failing</text>
+          <path class="wire" d="M460 452 H514" marker-end="url(#t-arr)"/><text class="lbl mid" x="489" y="443">retyped</text>
+          <path class="wire" d="M740 452 H784" marker-end="url(#t-arr)"/><text class="lbl mid" x="763" y="443">reads</text>
+          <path class="wire" d="M885 420 V340" marker-end="url(#t-arr)"/><text class="lbl" x="895" y="384">hourly</text>
+          <rect class="box" x="20" y="140" width="150" height="64" rx="8"/><text class="t" x="95" y="167">Customers</text><text class="s" x="95" y="186">browsing, emailing</text>
+          <rect class="box" x="250" y="20" width="210" height="64" rx="8"/><text class="t" x="355" y="47">Domain registrar</text><text class="s" x="355" y="66">registers the name</text>
+          <rect class="box risk" x="250" y="140" width="210" height="64" rx="8"/><text class="t" x="355" y="167">DNS address book</text><text class="s" x="355" y="186">on the hosting account</text>
+          <rect class="box" x="520" y="140" width="220" height="64" rx="8"/><text class="t" x="630" y="167">WooCommerce site</text><text class="s" x="630" y="186">the live shop today</text>
+          <rect class="box" x="790" y="140" width="190" height="64" rx="8"/><text class="t" x="885" y="167">eShip</text><text class="s" x="885" y="186">NZ Post labels</text>
+          <rect class="box" x="250" y="270" width="210" height="64" rx="8"/><text class="t" x="355" y="297">Spark Business Mail</text><text class="s" x="355" y="316">books@ · closes 28 Feb</text>
+          <rect class="box quiet" x="790" y="270" width="190" height="64" rx="8"/><text class="t" x="885" y="297">Shopify store</text><text class="s" x="885" y="316">ready, behind a password</text>
+          <rect class="box" x="250" y="420" width="210" height="64" rx="8"/><text class="t" x="355" y="447">Owner &amp; staff</text><text class="s" x="355" y="466">at the till or remote</text>
+          <rect class="box" x="520" y="420" width="220" height="64" rx="8"/><text class="t" x="630" y="447">Bookscan</text><text class="s" x="630" y="466">till, stock, customers</text>
+          <rect class="box" x="790" y="420" width="190" height="64" rx="8"/><text class="t" x="885" y="447">Sync script</text><text class="s" x="885" y="466">shop PC, every hour</text>
+        </svg>
+      </div>
+      <figcaption>The red dashed box is the risk: cancelling the hosting would take the address book with it, so email would stop as well as the website.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <span class="eyebrow">After the move</span>
+    <h2>The address book is independent, and every service hangs off it</h2>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 516" role="img" aria-label="Target: the registrar points to Cloudflare DNS controlled by the shop, which directs visitors to the Shopify store and email to the new provider. The sync feeds Shopify hourly. WooCommerce and the old hosting are switched off.">
+          <defs><marker id="f-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker><marker id="f-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head good" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+          <rect class="region plain" x="236" y="404" width="758" height="98" rx="12"/><text class="rlbl plain" x="246" y="396">The shop</text>
+          <path class="wire" d="M355 84 V136" marker-end="url(#f-arr)"/><text class="lbl" x="365" y="110">official address book</text>
+          <path class="wire" d="M170 172 H244" marker-end="url(#f-arr)"/><text class="lbl mid" x="208" y="163">look up</text>
+          <path class="wire good" d="M460 172 H514" marker-end="url(#f-arr-g)"/><text class="lbl mid" x="489" y="163">site</text>
+          <path class="wire good" d="M355 204 V264" marker-end="url(#f-arr-g)"/><text class="lbl" x="365" y="244">email</text>
+          <path class="wire" d="M740 172 H784" marker-end="url(#f-arr)"/>
+          <path class="wire" d="M560 204 V360 H355 V414" marker-end="url(#f-arr)"/><text class="lbl mid" x="470" y="352">web orders</text>
+          <path class="wire" d="M460 452 H514" marker-end="url(#f-arr)"/><text class="lbl mid" x="489" y="443">retyped</text>
+          <path class="wire" d="M740 452 H784" marker-end="url(#f-arr)"/><text class="lbl mid" x="763" y="443">reads</text>
+          <path class="wire" d="M885 420 V380 H680 V210" marker-end="url(#f-arr)"/><text class="lbl mid" x="782" y="371">hourly: products, prices, stock</text>
+          <rect class="box" x="20" y="140" width="150" height="64" rx="8"/><text class="t" x="95" y="167">Customers</text><text class="s" x="95" y="186">browsing, emailing</text>
+          <rect class="box" x="250" y="20" width="210" height="64" rx="8"/><text class="t" x="355" y="47">Domain registrar</text><text class="s" x="355" y="66">registers the name</text>
+          <rect class="box good" x="250" y="140" width="210" height="64" rx="8"/><text class="t" x="355" y="167">Cloudflare DNS</text><text class="s" x="355" y="186">shop-controlled · free</text>
+          <rect class="box main" x="520" y="140" width="220" height="64" rx="8"/><text class="t" x="630" y="167">Shopify store</text><text class="s" x="630" y="186">the live shop + order emails</text>
+          <rect class="box" x="790" y="140" width="190" height="64" rx="8"/><text class="t" x="885" y="167">eShip</text><text class="s" x="885" y="186">NZ Post labels</text>
+          <rect class="box" x="250" y="270" width="210" height="64" rx="8"/><text class="t" x="355" y="297">Email (books@)</text><text class="s" x="355" y="316">new provider</text>
+          <rect class="box ghost" x="790" y="270" width="190" height="64" rx="8"/><text class="t ghost-t" x="885" y="297">WooCommerce</text><text class="s" x="885" y="316">old hosting switched off</text>
+          <rect class="box" x="250" y="420" width="210" height="64" rx="8"/><text class="t" x="355" y="447">Owner &amp; staff</text><text class="s" x="355" y="466">at the till or remote</text>
+          <rect class="box" x="520" y="420" width="220" height="64" rx="8"/><text class="t" x="630" y="447">Bookscan</text><text class="s" x="630" y="466">till, stock, customers</text>
+          <rect class="box" x="790" y="420" width="190" height="64" rx="8"/><text class="t" x="885" y="447">Sync script</text><text class="s" x="885" y="466">shop PC, every hour</text>
+        </svg>
+      </div>
+      <figcaption>The address book no longer depends on any hosting that might be cancelled. Green arrows are the records that change: the website moves to Shopify, then email moves to the new provider, each in a separate week.</figcaption>
+    </figure>
+    <div class="chips"><span class="chip"><span class="sw risk"></span>At risk</span><span class="chip"><span class="sw good"></span>Moved into the shop's control</span><span class="chip"><span class="sw main"></span>New live shop</span><span class="chip"><span class="sw ghost"></span>Not live / switched off</span></div>
+  </section>
+</main>
+</body></html>

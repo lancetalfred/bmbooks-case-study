@@ -1,0 +1,94 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 2 Order Flow · process map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--ink:#1a0a2e;--muted:#5d5872;--line:#d9d6e4;--pain:#b4443a;--pain-fill:#f7e3e0;--new:#1f7a6b;--new-fill:#dcf0ec;--risk:#a86a12;--band:rgba(31,122,107,.07);--display:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 44px;display:grid;gap:30px}
+header{display:grid;gap:8px;max-width:76ch}.eyebrow{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 34px/1.1 var(--display);margin:0}h2{font:500 21px/1.25 var(--display);margin:0}p{margin:0}.lede{color:var(--muted);font-size:16px}code{font:500 .88em var(--mono)}
+.who-key{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px}.who-key span{display:inline-flex;align-items:center;gap:6px}
+.chip{font:600 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.chip.louisa{color:var(--ink);border-color:currentColor}.chip.painc{color:var(--pain);background:var(--pain-fill);border-color:var(--pain)}.chip.newc{color:var(--new);background:var(--new-fill);border-color:var(--new)}
+figure{margin:0;display:grid;gap:12px}.fig-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.tag{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px}.tag.today{color:var(--pain);background:var(--pain-fill)}.tag.next{color:var(--new);background:var(--new-fill)}
+.scroller{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 8px}.scroller svg{display:block;width:100%;min-width:880px;height:auto;color:var(--ink)}
+figcaption{color:var(--muted);font-size:14px;max-width:90ch}
+.lane-line{stroke:var(--line);stroke-dasharray:3 4}.lane-name{font:600 11px var(--body);letter-spacing:.08em;fill:currentColor}.lane-sub{font:400 10.5px var(--body);fill:var(--muted)}
+.band{fill:var(--band)}.band-label{font:600 11px var(--body);letter-spacing:.06em;fill:var(--new)}
+.box{fill:var(--surface);stroke:currentColor;stroke-width:1.2}.box.pain{fill:var(--pain-fill);stroke:var(--pain);stroke-width:1.6}.box.new{fill:var(--new-fill);stroke:var(--new);stroke-width:1.6}.box.review{stroke:var(--new);stroke-width:1.6;stroke-dasharray:5 3}
+.who{font:600 9.5px var(--body);letter-spacing:.09em;fill:var(--muted)}.who.louisa{fill:currentColor}.who.painw{fill:var(--pain)}.who.neww{fill:var(--new)}
+.t{font:500 11.5px var(--body);fill:currentColor}.t.mono{font:500 11px var(--mono)}.flow{fill:none;stroke:currentColor;stroke-width:1.3}.flow.newflow{stroke:var(--new);stroke-width:1.8}
+.lbl{font:400 10.5px var(--body);fill:var(--muted)}.lbl.newlbl{fill:var(--new);font-weight:500}.risk{font:600 10.5px var(--body);fill:var(--risk)}.ah{fill:currentColor}.ah-new{fill:var(--new)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Process map · Phase 2 · inbound orders · as of 23 Nov 2026</span>
+    <h1>Getting online orders into Bookscan without re-keying</h1>
+    <p class="lede">Today the owner re-types every online order into the shop's stock system. Phase 2 fills Bookscan's existing Web Orders window automatically. The owner still checks and posts each order (the human in the loop); she just stops typing it.</p>
+  </header>
+  <div class="who-key">
+    <span>Each row is a system. Each box shows who does the step:</span>
+    <span><span class="chip">Customer</span></span><span><span class="chip louisa">Louisa</span> by hand</span><span><span class="chip">Automatic</span></span>
+    <span><span class="chip painc">Red</span> the re-typing</span><span><span class="chip newc">Green</span> new in Phase 2</span>
+  </div>
+
+  <figure>
+    <div class="fig-head"><span class="tag today">Today</span><h2>Louisa re-types every online order into Bookscan</h2></div>
+    <div class="scroller">
+      <svg viewBox="0 0 1170 370" role="img" aria-label="Today: the customer pays on the website; Louisa reads the order in WordPress admin, then in Bookscan finds or types the customer, types every item and posts the invoice; stock updates automatically.">
+        <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="band" x="255" y="30" width="520" height="330" rx="4"/>
+        <text class="band-label" x="515" y="22" text-anchor="middle">THE PART PHASE 2 REPLACES</text>
+        <line class="lane-line" x1="0" y1="140" x2="1170" y2="140"/><line class="lane-line" x1="0" y1="250" x2="1170" y2="250"/>
+        <text class="lane-name" x="14" y="80">WEBSITE</text><text class="lane-sub" x="14" y="95">WooCommerce</text>
+        <text class="lane-name" x="14" y="190">BOOKSCAN</text><text class="lane-sub" x="14" y="205">shop's till + stock</text>
+        <text class="lane-name" x="14" y="300">SYNC</text><text class="lane-sub" x="14" y="315">automatic jobs</text>
+        <rect class="box" x="138" y="56" width="104" height="58" rx="5"/><text class="who" x="190" y="73" text-anchor="middle">CUSTOMER</text><text class="t" x="190" y="89" text-anchor="middle">Enters details,</text><text class="t" x="190" y="104" text-anchor="middle">pays online</text>
+        <rect class="box" x="268" y="56" width="104" height="58" rx="5"/><text class="who louisa" x="320" y="73" text-anchor="middle">LOUISA</text><text class="t" x="320" y="89" text-anchor="middle">Reads order in</text><text class="t" x="320" y="104" text-anchor="middle">WordPress admin</text>
+        <rect class="box pain" x="398" y="166" width="104" height="58" rx="5"/><text class="who painw" x="450" y="183" text-anchor="middle">LOUISA</text><text class="t" x="450" y="199" text-anchor="middle">New order, finds</text><text class="t" x="450" y="214" text-anchor="middle">or types customer</text><text class="lbl" x="450" y="240" text-anchor="middle">repeat customer: details fill in</text>
+        <rect class="box pain" x="528" y="166" width="104" height="58" rx="5"/><text class="who painw" x="580" y="183" text-anchor="middle">LOUISA</text><text class="t" x="580" y="199" text-anchor="middle">Checks details,</text><text class="t" x="580" y="214" text-anchor="middle">types every item</text>
+        <rect class="box" x="658" y="166" width="104" height="58" rx="5"/><text class="who louisa" x="710" y="183" text-anchor="middle">LOUISA</text><text class="t" x="710" y="199" text-anchor="middle">Posts the</text><text class="t" x="710" y="214" text-anchor="middle">invoice</text>
+        <rect class="box" x="788" y="166" width="104" height="58" rx="5"/><text class="who" x="840" y="183" text-anchor="middle">AUTOMATIC</text><text class="t" x="840" y="199" text-anchor="middle">Stock count</text><text class="t" x="840" y="214" text-anchor="middle">goes down</text>
+        <rect class="box" x="918" y="276" width="104" height="58" rx="5"/><text class="who" x="970" y="293" text-anchor="middle">AUTOMATIC</text><text class="t" x="970" y="309" text-anchor="middle">Stock</text><text class="t" x="970" y="324" text-anchor="middle">sync</text>
+        <rect class="box" x="1048" y="56" width="104" height="58" rx="5"/><text class="who" x="1100" y="73" text-anchor="middle">AUTOMATIC</text><text class="t" x="1100" y="89" text-anchor="middle">Site stock</text><text class="t" x="1100" y="104" text-anchor="middle">updated</text>
+        <path class="flow" d="M242 85 H266" marker-end="url(#ah1)"/><path class="flow" d="M372 85 H385 V195 H396" marker-end="url(#ah1)"/><text class="lbl" x="390" y="152">copies it across</text>
+        <path class="flow" d="M502 195 H526" marker-end="url(#ah1)"/><path class="flow" d="M632 195 H656" marker-end="url(#ah1)"/><path class="flow" d="M762 195 H786" marker-end="url(#ah1)"/>
+        <path class="flow" d="M892 195 H905 V305 H916" marker-end="url(#ah1)"/><text class="lbl" x="910" y="262">reads stock</text>
+        <path class="flow" d="M1022 305 H1035 V85 H1046" marker-end="url(#ah1)"/><text class="lbl" x="1040" y="152">stock levels</text>
+      </svg>
+    </div>
+    <figcaption>The customer has already typed their name, address and order into the website. The owner reads it there, then types the same information again into a new Bookscan order (red boxes): about 5 minutes an order.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-head"><span class="tag next">Phase 2</span><h2>The order arrives in Bookscan pre-filled</h2></div>
+    <div class="scroller">
+      <svg viewBox="0 0 1170 370" role="img" aria-label="Phase 2: a new sync job reads paid orders and writes them into Bookscan's web order tables; the order appears pre-filled; Louisa checks and posts it; stock updates as before.">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-new" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="band" x="255" y="30" width="520" height="330" rx="4"/><text class="band-label" x="515" y="22" text-anchor="middle">WHAT PHASE 2 CHANGES</text>
+        <line class="lane-line" x1="0" y1="140" x2="1170" y2="140"/><line class="lane-line" x1="0" y1="250" x2="1170" y2="250"/>
+        <text class="lane-name" x="14" y="80">WEBSITE</text><text class="lane-sub" x="14" y="95">WooCommerce</text>
+        <text class="lane-name" x="14" y="190">BOOKSCAN</text><text class="lane-sub" x="14" y="205">shop's till + stock</text>
+        <text class="lane-name" x="14" y="300">SYNC</text><text class="lane-sub" x="14" y="315">automatic jobs</text>
+        <rect class="box" x="138" y="56" width="104" height="58" rx="5"/><text class="who" x="190" y="73" text-anchor="middle">CUSTOMER</text><text class="t" x="190" y="89" text-anchor="middle">Enters details,</text><text class="t" x="190" y="104" text-anchor="middle">pays online</text>
+        <rect class="box new" x="268" y="276" width="104" height="58" rx="5"/><text class="who neww" x="320" y="293" text-anchor="middle">AUTOMATIC · NEW</text><text class="t mono" x="320" y="309" text-anchor="middle">order_sync</text><text class="t" x="320" y="324" text-anchor="middle">reads new orders</text>
+        <rect class="box new" x="398" y="166" width="104" height="58" rx="5"/><text class="who neww" x="450" y="183" text-anchor="middle">AUTOMATIC · NEW</text><text class="t" x="450" y="199" text-anchor="middle">Web order</text><text class="t" x="450" y="214" text-anchor="middle">tables filled</text><text class="risk" x="450" y="159" text-anchor="middle">⚠ write-safety risk</text>
+        <rect class="box" x="528" y="166" width="104" height="58" rx="5"/><text class="who" x="580" y="183" text-anchor="middle">AUTOMATIC</text><text class="t" x="580" y="199" text-anchor="middle">Order shows in</text><text class="t" x="580" y="214" text-anchor="middle">Web Orders</text>
+        <rect class="box review" x="658" y="166" width="104" height="58" rx="5"/><text class="who louisa" x="710" y="183" text-anchor="middle">LOUISA</text><text class="t" x="710" y="199" text-anchor="middle">Checks it,</text><text class="t" x="710" y="214" text-anchor="middle">Invoice → Post</text><text class="lbl newlbl" x="710" y="240" text-anchor="middle">new customer: one click Add</text>
+        <rect class="box" x="788" y="166" width="104" height="58" rx="5"/><text class="who" x="840" y="183" text-anchor="middle">AUTOMATIC</text><text class="t" x="840" y="199" text-anchor="middle">Stock count</text><text class="t" x="840" y="214" text-anchor="middle">goes down</text>
+        <rect class="box" x="918" y="276" width="104" height="58" rx="5"/><text class="who" x="970" y="293" text-anchor="middle">AUTOMATIC</text><text class="t" x="970" y="309" text-anchor="middle">Stock</text><text class="t" x="970" y="324" text-anchor="middle">sync</text>
+        <rect class="box" x="1048" y="56" width="104" height="58" rx="5"/><text class="who" x="1100" y="73" text-anchor="middle">AUTOMATIC</text><text class="t" x="1100" y="89" text-anchor="middle">Site stock</text><text class="t" x="1100" y="104" text-anchor="middle">updated</text>
+        <path class="flow newflow" d="M242 85 H255 V305 H266" marker-end="url(#ah2n)"/><text class="lbl newlbl" x="260" y="262">REST API</text>
+        <path class="flow newflow" d="M372 305 H385 V195 H396" marker-end="url(#ah2n)"/><text class="lbl newlbl" x="390" y="262">writes rows</text>
+        <path class="flow" d="M502 195 H526" marker-end="url(#ah2)"/><path class="flow" d="M632 195 H656" marker-end="url(#ah2)"/><path class="flow" d="M762 195 H786" marker-end="url(#ah2)"/>
+        <path class="flow" d="M892 195 H905 V305 H916" marker-end="url(#ah2)"/><text class="lbl" x="910" y="262">reads stock</text>
+        <path class="flow" d="M1022 305 H1035 V85 H1046" marker-end="url(#ah2)"/><text class="lbl" x="1040" y="152">stock levels</text>
+      </svg>
+    </div>
+    <figcaption>Green is new. A sync job reads paid orders and writes them into Bookscan's web order tables (one header row plus one row per item). The order appears in Bookscan's Web Orders window already filled in, so the owner only checks it and posts it. Target: about 1 minute an order instead of 5. Biggest risk, flagged before anything is built: writing safely into Bookscan's files, tested on a copy first.</figcaption>
+  </figure>
+  <footer>Mapped from the Phase 2 plan, Bookscan's help pages on Web Orders, and sessions with the owner. About 48 online orders a month (Jan–May 2026 average).</footer>
+</div>
+</body></html>
